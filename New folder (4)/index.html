@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOWOFFK1D — official site</title>
+<meta name="claude:search" content="A minimal musician website template with home, video content, contact and privacy pages. White home page with a large black-and-white picture, black inner pages, wide uppercase navigation. Names and links are placeholders.">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--wide:'Michroma','Arial Black',sans-serif;--thin:'Montserrat',Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--thin);font-weight:300;min-height:100vh;display:flex;flex-direction:column}
+body.dark{--bg:#000;--fg:#fff}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.5}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+
+header{display:flex;justify-content:center;padding:22px 16px}
+nav{display:flex;gap:34px;font:10px var(--wide);text-transform:uppercase}
+nav a[aria-current]{opacity:.45}
+.burger{display:none}
+
+main{flex:1;display:flex;flex-direction:column}
+.page{display:none;flex:1;animation:in .5s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0}}
+
+#home.on{display:flex;align-items:center;justify-content:center;padding:60px 12px;min-height:70vh}
+#hero{width:min(734px,100%);height:auto;display:block}
+
+h1{font:400 clamp(20px,3vw,28px) var(--wide);text-transform:uppercase;text-align:center}
+
+.banner{display:flex;align-items:center;justify-content:center;min-height:55vh;overflow:hidden}
+.banner div{font:400 clamp(20px,7vw,110px) var(--wide);color:#000;-webkit-text-stroke:.04em #000;text-transform:uppercase;white-space:nowrap;padding:.8em 1.1em;background:radial-gradient(closest-side,#7a0505 68%,#3a0000 84%,transparent);filter:blur(1.5px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{filter:blur(3px) brightness(1.35)}}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;width:min(1100px,100%);margin:0 auto;padding:20px 24px 60px}
+.videos a{display:block;font:10px/2 var(--wide);text-transform:uppercase}
+.videos i{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:linear-gradient(150deg,#222,#070707);margin-bottom:10px;font-style:normal;font-size:28px}
+
+.contact{display:flex;flex-direction:column;align-items:center;gap:30px;padding:110px 24px 90px;font-size:clamp(16px,3vw,22px);text-align:center;overflow-wrap:anywhere}
+.contact h1{margin-bottom:40px}
+.text{width:min(640px,100%);margin:0 auto;padding:80px 24px;line-height:1.8;font-size:14px}
+.text h1{font:300 clamp(18px,4vw,28px) var(--thin)}
+.text p{margin-top:22px}
+.text b{font-weight:400;text-transform:uppercase}
+.text a{text-decoration:underline}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:22px;padding:30px 16px 20px}
+.social{display:flex;gap:17px;flex-wrap:wrap;justify-content:center}
+.social svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.legal{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-weight:200;font-size:13px;text-transform:uppercase}
+
+@media(max-width:700px){
+  header{justify-content:flex-end}
+  .burger{display:block;width:38px;height:28px;background:none;border:0;border-radius:0;padding:0;color:inherit;position:relative;z-index:3}
+  .burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:3px;background:currentColor;top:8px;transition:.25s}
+  .burger::after{top:18px}
+  .open .burger::before{top:13px;transform:rotate(45deg)}
+  .open .burger::after{top:13px;transform:rotate(-45deg)}
+  nav{display:none;position:fixed;inset:0;z-index:2;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;font-size:18px}
+  .open nav{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"></button>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#content">Content</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page" id="home">
+    <img id="hero" src="photo.jpg" width="735" height="645" alt="Black-and-white photo of a pug with earphones and a cigarette">
+  </section>
+
+  <section class="page" id="content">
+    <div class="banner"><div data-name></div></div>
+    <div class="videos" id="videos"></div>
+  </section>
+
+  <section class="page" id="contact">
+    <div class="contact">
+      <h1>Contact</h1>
+      <a data-link="chat">Telegram</a>
+      <a data-link="email">Mail</a>
+    </div>
+  </section>
+
+  <section class="page" id="privacy">
+    <div class="text" lang="ru">
+      <h1>Конфиденциальность</h1>
+      <p>Обновлено: 31 декабря 2026 г.</p>
+      <p>Это сайт <span data-name></span>. Коротко: ваши данные нам не нужны.</p>
+      <p><b>Что мы собираем.</b> Ничего. На сайте нет аккаунтов, форм, рекламы, аналитики и отслеживающих cookie.</p>
+      <p><b>Сторонние сервисы.</b> Шрифты загружаются из Google Fonts, а хостинг может вести обычные технические журналы. Оба могут видеть ваш IP-адрес и основные сведения о браузере.</p>
+      <p><b>Внешние ссылки.</b> У Instagram, Telegram и других сайтов, на которые мы ссылаемся, свои правила конфиденциальности. Когда вы уходите с этого сайта, действуют они.</p>
+      <p><b>Сообщения.</b> Если вы нам напишете, мы увидим то, что вы отправили, и используем это только для ответа. Вы можете попросить удалить переписку.</p>
+      <p><b>Изменения.</b> Если эта политика изменится, новая версия появится на этой странице.</p>
+      <p><b>Контакты.</b> <a data-link="telegram">Telegram</a> или <a data-link="instagram">Instagram</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="social">
+    <a data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5h.01"/></svg></a>
+    <a data-link="telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg></a>
+  </div>
+  <div class="legal"><span>© <span id="year"></span> <span data-name></span></span><a href="#privacy">Privacy</a></div>
+</footer>
+
+<script>
+/* ====== НАСТРОЙКИ: всё меняется здесь ====== */
+const SITE = {
+  name: 'showoffk1d',
+  heroPhoto: 'photo.jpg', // фото на главной, лежит рядом с index.html
+  links: {
+    chat: 'https://t.me/+hZtcr6o-kf84ZDQy',
+    email: 'mailto:showoffkd@gmail.com',
+    instagram: 'https://www.instagram.com/showoffk1d/',
+    telegram: 'https://t.me/ilovenumber4'
+  },
+  videos: [['New video','https://youtube.com/'],['Live session','https://youtube.com/'],['Backstage','https://youtube.com/']]
+};
+
+const $ = s => document.querySelector(s);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const external = (a, url) => { a.href = url; if (url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } };
+
+document.title = SITE.name.toUpperCase() + ' — official site';
+document.querySelectorAll('[data-name]').forEach(e => e.textContent = SITE.name);
+document.querySelectorAll('[data-link]').forEach(a => external(a, SITE.links[a.dataset.link]));
+$('#year').textContent = new Date().getFullYear();
+
+for (const [title, url] of SITE.videos) {
+  const a = el('a'); external(a, url);
+  a.append(el('i', '▷'), title);
+  $('#videos').append(a);
+}
+
+$('#hero').src = SITE.heroPhoto;
+
+/* страницы */
+const burger = $('.burger');
+function setMenu(open) { document.body.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); }
+function route() {
+  const id = location.hash.slice(1);
+  const page = [...document.querySelectorAll('.page')].find(p => p.id === id) || $('#home');
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p === page));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.body.classList.toggle('dark', page.id !== 'home');
+  setMenu(false);
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+burger.onclick = () => setMenu(!document.body.classList.contains('open'));
+$('nav').onclick = () => setMenu(false);
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+route();
+
+</script>
+</body>
+</html>
